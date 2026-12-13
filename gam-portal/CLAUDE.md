@@ -32,11 +32,13 @@ Web portal only for now (no mobile app).
 ## Code rules
 - Keep code simple and readable: no extra abstraction layers, no premature generic helpers. Prefer small, explicit functions.
 - TypeScript strict, no `any`.
-- Folder layout:
-  - `src/app/(public)/...` landing, login, inscription
-  - `src/app/(client)/espace/...` client & prospect area
-  - `src/app/(agent)/agent/...` call-center agent area
-  - `src/app/(admin)/admin/...` admin dashboard
+- Folder layout (every route lives under the `[locale]` segment: French has no URL prefix `/espace`, Arabic is `/ar/espace`):
+  - `src/app/[locale]/(public)/...` landing, login, inscription, `/design` (design system preview)
+  - `src/app/[locale]/(client)/espace/...` client & prospect area
+  - `src/app/[locale]/(agent)/agent/...` call-center agent area
+  - `src/app/[locale]/(admin)/admin/...` admin dashboard
+  - `src/i18n/` next-intl routing, navigation (`Link`, `redirect` — use these, not `next/link`) and request config; `src/proxy.ts` handles the locale
+  - `src/components/layout/` app shell, sidebar nav (`nav.ts`), language toggle; `src/components/ui/` restyled shadcn
   - `src/features/<module>/` server actions, zod schemas, queries, components of one module (auth, contracts, claims, tickets, quotes, agencies, maintenance, notifications)
   - `src/lib/` prisma, auth, mail, dates, phone utilities
 - All contract data goes through `src/features/contracts/source.ts` (interface `ContractSource`). Today it reads our Prisma tables (filled from the fake Excel). Later it will read GAM's real back-office (ProAssur). Pages never query contract tables directly.
@@ -63,6 +65,8 @@ Web portal only for now (no mobile app).
 ## Design direction (important — must not look AI-generated)
 - Fonts: IBM Plex Sans + IBM Plex Sans Arabic (next/font). Never Inter or Geist.
 - Restrained palette: GAM brand color + neutral greys. Red only for legal deadlines and errors. No purple/blue gradients, no glassmorphism, no emoji icons, no generic 3-column feature cards, no big empty hero.
+- Tokens live at the top of `src/app/globals.css`: `--brand` #177030 (buttons, links, active menu), `--brand-dark` #093519 (hover, sidebar, headings), `--brand-accent` #bbc914 lime (small highlights only, always with dark text on it, never as text on white, never the only sign of a state), `--danger` (deadlines and errors only). Use the Tailwind names `brand`, `brand-dark`, `brand-accent`, `danger`, `canvas`. shadcn's `--accent` is a neutral grey hover, not the lime.
+- Signature components: `PolicyCard` (`src/features/contracts/components/policy-card.tsx`) and `TransitTimeline` (`src/components/transit-timeline.tsx`). Dates through `formatDate` (`src/lib/dates.ts`). Police numbers, phones and dates inside Arabic text go in `<span dir="ltr">`.
 - Signature elements: the contract shown as a physical insurance card; claim progress drawn as a transit line with stations; dense, useful dashboards.
 - Small radius, thin borders, real photos (agencies, AutoQual) instead of illustrations.
 - Mobile-first, accessible (labels, focus states, contrast AA), RTL-correct (use logical CSS: `ms-`, `me-`, `ps-`, `pe-`).

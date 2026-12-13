@@ -1,13 +1,5 @@
 # GAM Espace Client — Sprint plan
 
-One sprint ≈ 1 week. Each sprint ends with something you can click through on localhost.
-For each sprint: open Claude Code in VS Code, paste the prompt, let it plan first, review the plan, then let it build.
-Commit at the end of every sprint (`git add . && git commit -m "sprint X: ..."`).
-
-Status: ✅ Sprint 0 done (setup, Prisma schema, 150 test contracts imported).
-
----
-
 ## Sprint 1 — Design system and layout
 **Goal:** the visual identity and the page skeletons, before any feature.
 

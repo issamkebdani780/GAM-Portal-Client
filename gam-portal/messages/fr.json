@@ -1,0 +1,287 @@
+{
+  "common": {
+    "brand": "GAM Assurances",
+    "skipToContent": "Aller au contenu",
+    "comingInSprint": "Cette page sera construite au sprint {sprint}.",
+    "example": "Exemple",
+    "close": "Fermer"
+  },
+  "metadata": {
+    "title": "GAM Assurances · Espace client",
+    "description": "Consultez vos contrats, suivez vos sinistres et contactez GAM Assurances."
+  },
+  "language": {
+    "label": "Langue",
+    "fr": "FR",
+    "ar": "العربية"
+  },
+  "areas": {
+    "espace": "Espace client",
+    "agent": "Espace agent",
+    "admin": "Administration"
+  },
+  "nav": {
+    "sections": {
+      "contracts": "Mes contrats",
+      "claims": "Sinistres",
+      "requests": "Démarches",
+      "assistance": "Assistance",
+      "vehicle": "Mon véhicule",
+      "management": "Gestion"
+    },
+    "espace": {
+      "home": "Accueil",
+      "contracts": "Contrats",
+      "renewal": "Renouvellement",
+      "claims": "Suivi des sinistres",
+      "preDeclaration": "Pré-déclaration",
+      "complaints": "Réclamations",
+      "quotes": "Devis",
+      "roadAssistance": "Assistance routière",
+      "homeAssistance": "Assistance domicile",
+      "agencies": "Agence la plus proche",
+      "autoqual": "Garage AutoQual",
+      "logbook": "Carnet d'entretien",
+      "useful": "Utile",
+      "notifications": "Notifications",
+      "profile": "Mon profil"
+    },
+    "agent": {
+      "home": "Tableau de bord",
+      "tickets": "Réclamations",
+      "quotes": "Devis"
+    },
+    "admin": {
+      "home": "Tableau de bord",
+      "agencies": "Agences",
+      "contents": "Numéros et FAQ",
+      "users": "Utilisateurs",
+      "audit": "Journal d'audit"
+    }
+  },
+  "topbar": {
+    "mainNav": "Navigation principale",
+    "openMenu": "Ouvrir le menu",
+    "notifications": "Notifications",
+    "account": "Mon compte",
+    "profile": "Mon profil",
+    "logout": "Se déconnecter"
+  },
+  "public": {
+    "login": "Se connecter",
+    "signup": "Créer un compte",
+    "officialSite": "Site officiel gam.dz",
+    "rights": "© GAM Assurances"
+  },
+  "landing": {
+    "title": "Votre espace client GAM",
+    "intro": "Vos contrats, vos sinistres et vos démarches au même endroit, avec un accès direct à votre agence et à l'assistance.",
+    "servicesTitle": "Ce que vous pouvez faire",
+    "sampleCard": "Exemple de carte de contrat",
+    "services": {
+      "contracts": {
+        "title": "Consulter vos contrats",
+        "text": "Numéro de police, pack, date d'échéance et statut de chaque contrat."
+      },
+      "claims": {
+        "title": "Suivre vos sinistres",
+        "text": "Chaque étape du dossier, de la déclaration à l'indemnisation."
+      },
+      "preDeclaration": {
+        "title": "Pré-déclarer un sinistre",
+        "text": "Prévenez votre agence en ligne, puis confirmez la déclaration dans le délai légal."
+      },
+      "complaints": {
+        "title": "Déposer une réclamation",
+        "text": "Un numéro de ticket et le suivi des réponses du service concerné."
+      },
+      "quotes": {
+        "title": "Demander un devis",
+        "text": "Automobile et habitation, même sans être encore client."
+      },
+      "agencies": {
+        "title": "Trouver une agence",
+        "text": "L'agence la plus proche de chez vous, avec l'itinéraire et le numéro."
+      },
+      "assistance": {
+        "title": "Appeler l'assistance",
+        "text": "Assistance routière et dépannage à domicile en un appel."
+      },
+      "logbook": {
+        "title": "Tenir le carnet d'entretien",
+        "text": "Vidange, contrôle technique et pneus, avec des rappels."
+      }
+    }
+  },
+  "pages": {
+    "connexion": "Accès à votre espace client.",
+    "inscription": "Création d'un compte client ou prospect.",
+    "espace": {
+      "home": "Vos contrats, vos échéances et vos sinistres en cours.",
+      "contracts": "Liste et détail de vos contrats, recherche de vos autres contrats.",
+      "renewal": "Dates d'échéance et renouvellement de vos contrats.",
+      "claims": "Suivi de vos sinistres en cours, étape par étape.",
+      "preDeclaration": "Prévenir votre agence d'un sinistre avant la déclaration officielle.",
+      "complaints": "Nouvelle réclamation ou suivi d'une réclamation existante.",
+      "quotes": "Demander un devis et suivre vos demandes.",
+      "roadAssistance": "Numéros de l'assistance routière, appel en un clic.",
+      "homeAssistance": "Vitrerie, serrurerie, électricité et plomberie.",
+      "agencies": "Trouver l'agence la plus proche par wilaya ou par position.",
+      "autoqual": "Présentation, contact et localisation du garage AutoQual.",
+      "logbook": "Vidange, contrôle technique, pneus et filtre à air de vos véhicules.",
+      "useful": "Numéros d'urgence, questions fréquentes et bons réflexes après un sinistre.",
+      "notifications": "Rappels d'échéance, réponses à vos réclamations et devis prêts.",
+      "profile": "Vos informations personnelles et vos préférences."
+    },
+    "agent": {
+      "home": "Vue d'ensemble des réclamations et des devis à traiter.",
+      "tickets": "Liste des réclamations, filtres et réponses aux clients.",
+      "quotes": "Demandes de devis à préparer."
+    },
+    "admin": {
+      "home": "Indicateurs : utilisateurs, devis, réclamations et délais de traitement.",
+      "agencies": "Agences, ouverture et agence de suivi.",
+      "contents": "Numéros d'assistance et questions fréquentes.",
+      "users": "Liste des utilisateurs et de leurs rôles.",
+      "audit": "Historique des actions sensibles."
+    }
+  },
+  "contractTypes": {
+    "auto": "Automobile",
+    "home": "Habitation",
+    "rc": "Responsabilité civile",
+    "mrp": "Multirisque professionnelle",
+    "catnat": "Catastrophes naturelles"
+  },
+  "policyCard": {
+    "policyNumber": "Police n°",
+    "holder": "Titulaire",
+    "pack": "Pack",
+    "expiry": "Échéance",
+    "status": {
+      "ACTIF": "Actif",
+      "A_RENOUVELER": "À renouveler",
+      "EXPIRE": "Expiré",
+      "SUSPENDU": "Suspendu",
+      "RESILIE": "Résilié"
+    }
+  },
+  "timeline": {
+    "label": "Avancement du dossier",
+    "done": "Terminée",
+    "current": "En cours",
+    "upcoming": "À venir",
+    "next": "Étape suivante"
+  },
+  "claimSteps": {
+    "declared": "Déclaré",
+    "expertise": "Expertise",
+    "expertReport": "Rapport d'expertise",
+    "validation": "Validation",
+    "compensation": "Indemnisation",
+    "closed": "Clos"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Cette adresse ne correspond à aucune page de l'espace client.",
+    "back": "Retour à l'accueil"
+  },
+  "design": {
+    "title": "Système de design",
+    "intro": "Aperçu des couleurs, de la typographie, des composants et des éléments propres à GAM. Page de travail, non destinée aux clients.",
+    "sections": {
+      "colors": "Couleurs",
+      "type": "Typographie",
+      "buttons": "Boutons",
+      "forms": "Formulaires",
+      "badges": "Badges",
+      "tabs": "Onglets",
+      "table": "Tableau",
+      "overlays": "Fenêtres, panneaux et menus",
+      "loading": "Chargement",
+      "policyCard": "Carte de contrat",
+      "timeline": "Suivi de sinistre"
+    },
+    "colors": {
+      "brand": "Marque",
+      "brandDark": "Marque foncée",
+      "brandAccent": "Accent lime (petits repères)",
+      "danger": "Rouge (délais et erreurs)",
+      "foreground": "Texte",
+      "mutedForeground": "Texte secondaire",
+      "border": "Bordure",
+      "canvas": "Fond de page"
+    },
+    "typeSample": {
+      "heading": "Suivi de votre sinistre",
+      "body": "Votre dossier est en cours d'expertise. L'expert vous contactera pour fixer un rendez-vous.",
+      "small": "Dernière mise à jour le 12/12/2026"
+    },
+    "buttons": {
+      "primary": "Envoyer",
+      "outline": "Annuler",
+      "secondary": "Télécharger",
+      "ghost": "Modifier",
+      "link": "Voir le détail",
+      "destructive": "Supprimer",
+      "disabled": "Indisponible",
+      "withIcon": "Appeler l'assistance"
+    },
+    "form": {
+      "policyLabel": "Numéro de police",
+      "policyPlaceholder": "POL-2026-000001",
+      "phoneLabel": "Téléphone",
+      "phoneError": "Le numéro doit commencer par 05, 06 ou 07 et compter 10 chiffres.",
+      "wilayaLabel": "Wilaya",
+      "wilayaPlaceholder": "Choisir une wilaya"
+    },
+    "tabs": {
+      "contracts": "Contrats",
+      "claims": "Sinistres",
+      "documents": "Documents",
+      "contractsText": "Liste de vos contrats.",
+      "claimsText": "Liste de vos sinistres en cours.",
+      "documentsText": "Attestations et conditions particulières."
+    },
+    "table": {
+      "caption": "Contrats du client",
+      "policy": "Police",
+      "holder": "Titulaire",
+      "type": "Type",
+      "expiry": "Échéance",
+      "status": "Statut"
+    },
+    "dialog": {
+      "open": "Ouvrir une fenêtre",
+      "title": "Envoyer la pré-déclaration ?",
+      "text": "Votre agence recevra le lieu, la date et votre commentaire. La pré-déclaration ne remplace pas la déclaration officielle.",
+      "cancel": "Annuler",
+      "confirm": "Envoyer"
+    },
+    "sheet": {
+      "open": "Ouvrir un panneau",
+      "title": "Filtres",
+      "text": "Les panneaux latéraux servent au menu mobile et aux filtres."
+    },
+    "menu": {
+      "open": "Ouvrir un menu",
+      "label": "Actions",
+      "view": "Voir le contrat",
+      "download": "Télécharger l'attestation",
+      "renew": "Demander un renouvellement",
+      "remove": "Retirer de mon espace"
+    },
+    "toast": {
+      "success": "Notification de succès",
+      "error": "Notification d'erreur",
+      "successText": "Pré-déclaration envoyée à votre agence.",
+      "errorText": "Numéro de police introuvable."
+    },
+    "timeline": {
+      "start": "Dossier déclaré",
+      "middle": "Dossier en expertise",
+      "closed": "Dossier clos",
+      "vertical": "Vertical (mobile et colonnes étroites)"
+    }
+  }
+}

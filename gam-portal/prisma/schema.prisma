@@ -1,0 +1,210 @@
+// GAM espace client — schéma de base de données (Prisma 7 / PostgreSQL)
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Référentiel ─────────────────────────────────────────
+
+model Agency {
+  id        Int     @id @default(autoincrement())
+  name      String  @unique // "Agence Chlef"
+  wilaya    String
+  commune   String?
+  address   String?
+  phone     String?
+  email     String?
+  latitude  Float?
+  longitude Float?
+  isOpen    Boolean @default(true)
+
+  // agence de suivi quand l'agence est fermée
+  followUpAgencyId Int?
+  followUpAgency   Agency?  @relation("FollowUp", fields: [followUpAgencyId], references: [id])
+  followedAgencies Agency[] @relation("FollowUp")
+
+  clients   Client[]
+  contracts Contract[]
+}
+
+// ─── Assurés (données venant de ProAssur) ────────────────
+
+model Client {
+  id        Int       @id @default(autoincrement())
+  firstName String
+  lastName  String
+  phone     String    @unique // 0XXXXXXXXX
+  email     String?   @unique
+  birthDate DateTime?
+  wilaya    String?
+  commune   String?
+
+  agencyId Int
+  agency   Agency @relation(fields: [agencyId], references: [id])
+
+  contracts     Contract[]
+  tickets       Ticket[]
+  quotes        Quote[]
+  notifications Notification[]
+}
+
+enum ContractStatus {
+  ACTIF
+  A_RENOUVELER
+  SUSPENDU
+  RESILIE
+}
+
+model Contract {
+  id           Int            @id @default(autoincrement())
+  policyNumber String         @unique // POL-2025-000001
+  type         String // Automobile, Habitation, ...
+  pack         String
+  status       ContractStatus
+  startDate    DateTime
+  endDate      DateTime // date d'échéance
+  paymentMode  String
+  premium      Int // DZD
+  channel      String
+
+  clientId Int
+  client   Client @relation(fields: [clientId], references: [id])
+  agencyId Int
+  agency   Agency @relation(fields: [agencyId], references: [id])
+
+  vehicle         Vehicle?
+  claims          Claim[]
+  preDeclarations PreDeclaration[]
+}
+
+model Vehicle {
+  id    Int    @id @default(autoincrement())
+  brand String
+  model String
+  plate String @unique // NNNNN-CAA-WW
+
+  contractId Int      @unique
+  contract   Contract @relation(fields: [contractId], references: [id])
+
+  maintenance MaintenanceRecord[]
+}
+
+// ─── Sinistres ───────────────────────────────────────────
+
+model Claim {
+  id          Int       @id @default(autoincrement())
+  claimNumber String    @unique
+  occurredAt  DateTime // date de survenance
+  status      String // état du dossier
+  nextStep    String? // étape suivante
+  closedAt    DateTime? // clos = n'apparaît plus dans l'historique
+
+  contractId Int
+  contract   Contract @relation(fields: [contractId], references: [id])
+}
+
+model PreDeclaration {
+  id         Int      @id @default(autoincrement())
+  occurredAt DateTime
+  place      String
+  comment    String?
+  createdAt  DateTime @default(now())
+
+  contractId Int
+  contract   Contract @relation(fields: [contractId], references: [id])
+}
+
+// ─── Réclamations ────────────────────────────────────────
+
+enum TicketStatus {
+  OUVERT
+  EN_COURS
+  TRAITE
+}
+
+model Ticket {
+  id        Int          @id @default(autoincrement())
+  number    String       @unique // GAM-123456
+  subject   String
+  status    TicketStatus @default(OUVERT)
+  createdAt DateTime     @default(now())
+  closedAt  DateTime?
+
+  clientId Int
+  client   Client @relation(fields: [clientId], references: [id])
+
+  messages TicketMessage[]
+}
+
+model TicketMessage {
+  id            Int      @id @default(autoincrement())
+  authorRole    String // CLIENT ou CALL_CENTER
+  body          String
+  attachmentUrl String?
+  createdAt     DateTime @default(now())
+
+  ticketId Int
+  ticket   Ticket @relation(fields: [ticketId], references: [id])
+}
+
+// ─── Devis ───────────────────────────────────────────────
+
+enum QuoteStatus {
+  DEMANDE
+  PRET
+  ABOUTI
+}
+
+model Quote {
+  id        Int         @id @default(autoincrement())
+  number    String      @unique
+  product   String
+  status    QuoteStatus @default(DEMANDE)
+  amount    Int?
+  email     String // prospect ou client
+  createdAt DateTime    @default(now())
+
+  clientId Int?
+  client   Client? @relation(fields: [clientId], references: [id])
+}
+
+// ─── Carnet d'entretien ──────────────────────────────────
+
+enum MaintenanceKind {
+  VIDANGE
+  CONTROLE_TECHNIQUE
+  PNEUS
+  FILTRE_AIR
+}
+
+model MaintenanceRecord {
+  id         Int             @id @default(autoincrement())
+  kind       MaintenanceKind
+  date       DateTime // date du dernier entretien
+  mileage    Int? // kilométrage à ce moment
+  intervalKm Int? // vidange chaque X km
+  validUntil DateTime? // contrôle technique
+  createdAt  DateTime        @default(now())
+
+  vehicleId Int
+  vehicle   Vehicle @relation(fields: [vehicleId], references: [id])
+}
+
+// ─── Notifications ───────────────────────────────────────
+
+model Notification {
+  id        Int       @id @default(autoincrement())
+  title     String
+  body      String
+  link      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  clientId Int
+  client   Client @relation(fields: [clientId], references: [id])
+}

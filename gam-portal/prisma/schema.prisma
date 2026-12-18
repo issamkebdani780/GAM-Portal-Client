@@ -51,6 +51,7 @@ model Client {
   tickets       Ticket[]
   quotes        Quote[]
   notifications Notification[]
+  users         User[]
 }
 
 enum ContractStatus {
@@ -207,4 +208,98 @@ model Notification {
 
   clientId Int
   client   Client @relation(fields: [clientId], references: [id])
+}
+
+// ─── Authentification (better-auth) & consentement ──────
+
+enum Role {
+  PROSPECT
+  CLIENT
+  AGENT
+  ADMIN
+}
+
+model User {
+  id            String    @id
+  name          String
+  firstName     String?
+  lastName      String?
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  phone         String?
+  wilaya        String?
+  commune       String?
+  birthDate     DateTime?
+  role          Role      @default(PROSPECT)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  clientId Int?
+  client   Client? @relation(fields: [clientId], references: [id])
+
+  sessions Session[]
+  accounts Account[]
+  consents ConsentRecord[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+model ConsentRecord {
+  id              Int      @id @default(autoincrement())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  documentVersion String // ex. "cgu-loi-18-07-v1.0"
+  acceptedAt      DateTime @default(now())
+  ip              String?
+
+  @@index([userId])
 }

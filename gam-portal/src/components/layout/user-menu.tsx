@@ -11,12 +11,19 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
+import { signOut } from "@/lib/auth-client";
 import type { Area } from "./nav";
 
-// Logout is wired in Sprint 2 (better-auth); until then the item is disabled.
 export function UserMenu({ area }: { area: Area }) {
   const t = useTranslations("topbar");
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    await signOut();
+    router.push("/connexion");
+    router.refresh();
+  };
 
   return (
     <DropdownMenu>
@@ -35,7 +42,7 @@ export function UserMenu({ area }: { area: Area }) {
             <DropdownMenuSeparator />
           </>
         )}
-        <DropdownMenuItem disabled>
+        <DropdownMenuItem onClick={handleLogout}>
           <SignOutIcon />
           {t("logout")}
         </DropdownMenuItem>

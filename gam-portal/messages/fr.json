@@ -283,5 +283,105 @@
       "closed": "Dossier clos",
       "vertical": "Vertical (mobile et colonnes étroites)"
     }
+  },
+  "auth": {
+    "fields": {
+      "policyNumber": "Numéro de police",
+      "lastName": "Nom",
+      "firstName": "Prénom",
+      "email": "Adresse e-mail",
+      "phone": "Numéro de téléphone",
+      "wilaya": "Wilaya",
+      "wilayaPlaceholder": "Choisir une wilaya",
+      "commune": "Commune",
+      "communePlaceholder": "Choisir ou saisir une commune",
+      "birthDate": "Date de naissance (facultatif)",
+      "password": "Mot de passe",
+      "confirmPassword": "Confirmer le mot de passe"
+    },
+    "signup": {
+      "step1Title": "Êtes-vous un client GAM ?",
+      "step1Description": "Choisissez votre situation pour afficher le formulaire adapté.",
+      "yesClient": "Oui, je suis client GAM",
+      "yesClientHint": "J'ai déjà un contrat (numéro de police requis).",
+      "noClient": "Non, pas encore client",
+      "noClientHint": "Accès aux demandes de devis et à l'onglet Utile.",
+      "alreadyHaveAccount": "Vous avez déjà un compte ?",
+      "loginLink": "Se connecter",
+      "backStep": "Retour",
+      "clientFormTitle": "Créer mon compte client GAM",
+      "prospectFormTitle": "Créer mon compte",
+      "requiredNote": "Les champs marqués d'un astérisque (*) sont obligatoires.",
+      "termsPrefix": "J'accepte les",
+      "termsLink": "conditions générales et la notice Loi 18-07",
+      "termsAccepted": "Lu et accepté",
+      "submit": "S'inscrire",
+      "submitting": "Création du compte...",
+      "codeSentToast": "Un code de confirmation à 6 chiffres a été envoyé à votre adresse e-mail."
+    },
+    "terms": {
+      "title": "Conditions générales et Loi 18-07",
+      "description": "Veuillez faire défiler le document jusqu'en bas pour activer le bouton Accepter.",
+      "loading": "Chargement du document...",
+      "loadError": "Impossible d'afficher le PDF dans cette fenêtre.",
+      "openLink": "Ouvrir le PDF dans un nouvel onglet",
+      "scrollHint": "Faites défiler jusqu'à la fin du document pour continuer.",
+      "readyToAccept": "Vous avez atteint la fin du document.",
+      "cancel": "Annuler",
+      "accept": "ACCEPTER"
+    },
+    "verify": {
+      "title": "Confirmer votre adresse e-mail",
+      "description": "Saisissez le code à 6 chiffres reçu par e-mail (valable 10 minutes).",
+      "codeLabel": "Code de confirmation",
+      "submit": "Valider",
+      "submitting": "Vérification...",
+      "resend": "Renvoyer un code",
+      "resending": "Envoi...",
+      "resentToast": "Un nouveau code a été envoyé.",
+      "successToast": "Votre adresse e-mail est confirmée. Vous pouvez vous connecter.",
+      "backToLogin": "Retour à la connexion"
+    },
+    "login": {
+      "title": "Se connecter",
+      "description": "Accédez à votre espace client GAM Assurances.",
+      "forgotPassword": "Mot de passe oublié ?",
+      "submit": "Se connecter",
+      "submitting": "Connexion...",
+      "verifyNow": "Entrer mon code de confirmation",
+      "noAccount": "Vous n'avez pas encore de compte ?",
+      "signupLink": "Créer un compte"
+    },
+    "forgot": {
+      "title": "Mot de passe oublié",
+      "step1Description": "Indiquez votre adresse e-mail pour recevoir un code de réinitialisation.",
+      "step2Description": "Saisissez le code reçu par e-mail et votre nouveau mot de passe.",
+      "sendCode": "Envoyer le code",
+      "sending": "Envoi...",
+      "codeSentToast": "Si ce compte existe, un code vient d'être envoyé.",
+      "newPassword": "Nouveau mot de passe",
+      "resetSubmit": "Réinitialiser le mot de passe",
+      "resetting": "Mise à jour...",
+      "successToast": "Mot de passe mis à jour. Vous pouvez vous connecter."
+    },
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "invalidEmail": "Adresse e-mail invalide.",
+      "invalidPhone": "Le numéro doit commencer par 05, 06 ou 07 et compter 10 chiffres.",
+      "passwordTooShort": "Le mot de passe doit contenir au moins 8 caractères.",
+      "passwordMismatch": "Les mots de passe ne correspondent pas.",
+      "termsRequired": "Vous devez lire et accepter les conditions générales et la notice Loi 18-07.",
+      "invalidCode": "Le code doit comporter 6 chiffres.",
+      "POLICY_NOT_FOUND": "Numéro de police introuvable. Vérifiez la saisie sur votre attestation.",
+      "PHONE_MISMATCH": "Le numéro de téléphone ne correspond pas à celui enregistré pour cette police.",
+      "NAME_MISMATCH": "Le nom et le prénom ne correspondent pas au titulaire de cette police.",
+      "EMAIL_EXISTS": "Un compte existe déjà avec cette adresse e-mail.",
+      "EMAIL_NOT_VERIFIED": "Votre adresse e-mail n'est pas encore confirmée.",
+      "INVALID_CREDENTIALS": "Adresse e-mail ou mot de passe incorrect.",
+      "INVALID_OR_EXPIRED_CODE": "Code invalide ou expiré.",
+      "signupFailed": "Impossible de créer le compte pour le moment.",
+      "resendFailed": "Impossible de renvoyer le code.",
+      "resetFailed": "Impossible de réinitialiser le mot de passe."
+    }
   }
 }
